@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع أثر - تسويق رقمي مبتكر</title>
+    
+    <meta name="description" content="شركة أثر للتسويق الرقمي - نقدم حلول تسويقية مبتكرة تساعد عملك على النمو والازدهار في العالم الرقمي">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        :root {
+            --background: #ffffff;
+            --foreground: #0f172a;
+            --card: #ffffff;
+            --card-foreground: #0f172a;
+            --primary: #1e3a8a;
+            --primary-foreground: #ffffff;
+            --secondary: #94a3b8;
+            --secondary-foreground: #1e3a8a;
+            --muted: #f8fafc;
+            --muted-foreground: #64748b;
+            --accent: #e2e8f0;
+            --accent-foreground: #1e3a8a;
+            --border: #e2e8f0;
+            --input: transparent;
+            --input-background: #f8fafc;
+            --ring: #1e3a8a;
+            --radius: 0.625rem;
+            --font-weight-medium: 500;
+            --font-weight-normal: 400;
+            
+            /* ألوان دينا المخصصة */
+            --dina-blue: #1e3a8a;
+            --dina-blue-light: #3b82f6;
+            --dina-blue-dark: #1e40af;
+            --dina-silver: #94a3b8;
+            --dina-silver-light: #cbd5e1;
+            --dina-silver-dark: #64748b;
+            --dina-gradient: linear-gradient(135deg, var(--dina-blue) 0%, var(--dina-blue-light) 100%);
+        }
+
+        /* هنا سيتم وضع باقي CSS مع إزالة الأجزاء غير المستخدمة */
+        /* ... CSS السابق مع التحسينات ... */
+        
+        /* تحسين: إضافة تحسينات للأداء */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* تحسين: إضافة lazy loading للصور */
+        .lazy-load {
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .lazy-load.loaded {
+            opacity: 1;
+        }
+    </style>
+    
+    <!-- تحسين: تحميل CSS الخارجي بشكل غير متزامن -->
+    <link rel="stylesheet" href="style.css" media="print" onload="this.media='all'">
+    
+    <!-- تحسين: Preload للخطوط المهمة -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="rtl">
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <div class="header-inner">
+                <!-- اللوجو -->
+                <div class="logo" onclick="changeSection('home')">
+                    <img src="logo (3).png" alt="شعار شركتك">
+                </div>
+
+                <!-- تنقل سطح المكتب -->
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-item active" data-translate="home">الرئيسية</a>
+                    <a href="about.html" class="nav-item" data-translate="services">خدماتنا</a>
+                    <a href="anf.html" class="nav-item" data-translate="portfolio">أعمالنا السابقة</a>
+                    <a href="contact.html" class="nav-item" data-translate="contact">اتصل بنا</a>
+                </nav>
+
+                <!-- زر تبديل اللغة وقائمة الهاتف -->
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <!-- زر اللغة -->
+                    <button class="btn btn-ghost btn-sm" onclick="toggleLanguage()">
+                        <i class="fas fa-globe"></i>
+                        <span style="margin-right: 8px;" id="language-text">English</span>
+                    </button>
+
+                    <!-- زر قائمة الهاتف -->
+                    <button class="mobile-menu-btn btn btn-ghost btn-sm" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- قائمة الهاتف -->
+            <div class="mobile-menu" id="mobile-menu">
+                <nav class="mobile-nav">
+                    <a href="index.html" class="mobile-nav-item active" data-translate="home">الرئيسية</a>
+                    <a href="about.html" class="mobile-nav-item" data-translate="services">خدماتنا</a>
+                    <a href="anf.html" class="mobile-nav-item" data-translate="portfolio">معرض الأعمال</a>
+                    <a href="contact.html" class="mobile-nav-item" data-translate="contact">اتصل بنا</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <!-- قسم الهيرو -->
+        <section id="home-section" class="content-section active">
+            <div id="home-hero" class="section section-hero">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="text-left animate-fade-in-up">
+                            <div class="badge badge-secondary mb-6">
+                                <i class="fas fa-star" style="margin-left: 8px;"></i>
+                                <span data-translate="innovativeSolutions">حلول تسويقية مبتكرة</span>
+                            </div>
+                            
+                            <h1 class="heading-1 mb-6" data-translate="heroTitle">نحوِّل أفكارك إلى واقع رقمي ملموس</h1>
+                            
+                            <p class="text-lg mb-8" data-translate="heroSubtitle">
+                                نقدم استراتيجيات تسويق رقمي مبتكرة تساعد عملك على النمو والازدهار في العالم الرقمي. نحن نخلق تجارب رقمية استثنائية تحقق نتائج ملموسة.
+                            </p>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-default btn-lg" onclick="location.href='contact.html'">
+                                    <span data-translate="getStarted">ابدأ مشروعك</span>
+                                    <i class="fas fa-arrow-left" style="margin-right: 8px;"></i>
+                                </button>
+                                
+                                <button class="btn btn-outline btn-lg" onclick="location.href='services.html'">
+                                    <span data-translate="learnMore">اعرف المزيد</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hero-image-container animate-fade-in-up">
+                            <div class="hero-image-bg"></div>
+                            <div class="hero-image">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="التسويق الرقمي">
+                                <div class="stat-badge">
+                                    <div class="stat-badge-icon">
+                                        <i class="fas fa-chart-line fa-lg"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-md" data-translate="salesGrowth">نمو المبيعات</p>
+                                        <p class="heading-3">+300%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الإحصائيات -->
+            <section id="home-stats" class="section section-white">
+                <div class="container">
+                    <div class="text-center mb-16">
+                        <h2 class="heading-2 mb-4" data-translate="statsTitle">أرقامنا تتحدث عنا</h2>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="card card-shadow text-center">
+                            <div class="card-content">
+                                <div class="heading-1 text-blue-800 mb-2">200+</div>
+                                <p class="text-md" data-translate="statsProjects">مشروع مكتمل</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card card-shadow text-center">
+                            <div class="card-content">
+                                <div class="heading-1 text-blue-800 mb-2">150+</div>
+                                <p class="text-md" data-translate="statsClients">عميل راضٍ</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card card-shadow text-center">
+                            <div class="card-content">
+                                <div class="heading-1 text-blue-800 mb-2">8+</div>
+                                <p class="text-md" data-translate="statsExperience">سنوات خبرة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card card-shadow text-center">
+                            <div class="card-content">
+                                <div class="heading-1 text-blue-800 mb-2">250%</div>
+                                <p class="text-md" data-translate="statsGrowth">نمو في الأداء</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الميزات -->
+            <section id="home-features" class="section section-gray">
+                <div class="container">
+                    <div class="text-center mb-16">
+                        <h2 class="heading-2 mb-4" data-translate="aboutTitle">لماذا تختار أثر</h2>
+                        <p class="text-lg max-w-2xl mx-auto" data-translate="aboutSubtitle">
+                            نقدم حلولاً تسويقية شاملة مصممة خصيصًا لتناسب احتياجات عملك وأهدافك.
+                        </p>
+                    </div>
+                    
+                    <div class="features-grid">
+                        <div class="card card-shadow">
+                            <div class="card-content text-center">
+                                <div class="h-16 w-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-chart-line fa-2x text-blue-800"></i>
+                                </div>
+                                <h3 class="heading-3 mb-4" data-translate="expertiseTitle">خبرة واسعة</h3>
+                                <p class="text-md" data-translate="expertiseDesc">
+                                    فريق من الخبراء المختصين في مجال التسويق الرقمي بمختلف تخصصاته.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="card card-shadow">
+                            <div class="card-content text-center">
+                                <div class="h-16 w-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-check-circle fa-2x text-blue-800"></i>
+                                </div>
+                                <h3 class="heading-3 mb-4" data-translate="resultsTitle">نتائج ملموسة</h3>
+                                <p class="text-md" data-translate="resultsDesc">
+                                    نركز على تحقيق نتائج قابلة للقياس تساهم في نمو أعمالك بشكل مستدام.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="card card-shadow">
+                            <div class="card-content text-center">
+                                <div class="h-16 w-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-users fa-2x text-blue-800"></i>
+                                </div>
+                                <h3 class="heading-3 mb-4" data-translate="supportTitle">دعم متكامل</h3>
+                                <p class="text-md" data-translate="supportDesc">
+                                    نقدم دعماً مستمراً وخدمة عملاء متميزة لضمان نجاح مشاريعك.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+      <!-- الفوتر -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- معلومات الشركة -->
+                <div>
+                    <h3 class="footer-heading">
+                        <span style="color: #60a5fa;">أثر</span>
+                        <span style="color: #94a3b8;">.</span>
+                    </h3>
+                    <p class="text-md mb-6" style="color: #cbd5e1;" data-translate="footerAboutText">
+                        نقدم حلول تسويق رقمي مبتكرة تساعد عملك على النمو والازدهار في العالم الرقمي.
+                    </p>
+                    
+                    <div class="footer-contact">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@athr-marketing.com</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-phone"></i>
+                        <span>+966 50 123 4567</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-phone"></i>
+                        <span>+201 050 123 4367</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-translate="companyLocation">الرياض، السعودية</span>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="footer-heading" data-translate="quickLinks">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link"><button onclick="changeSection('home')" data-translate="home">الرئيسية</button></li>
+                        <li class="footer-link"><button onclick="changeSection('services')" data-translate="services">الخدمات</button></li>
+                        <li class="footer-link"><button onclick="changeSection('portfolio')" data-translate="portfolio">معرض الأعمال</button></li>
+                        <li class="footer-link"><button onclick="changeSection('contact')" data-translate="contact">اتصل بي</button></li>
+                    </ul>
+                </div>
+
+                <!-- الخدمات -->
+                <div>
+                    <h4 class="footer-heading" data-translate="services">الخدمات</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link"><button onclick="changeSection('services')" data-translate="seoTitle">تحسين محركات البحث</button></li>
+                        <li class="footer-link"><button onclick="changeSection('services')" data-translate="socialTitle">التسويق عبر وسائل التواصل</button></li>
+                        <li class="footer-link"><button onclick="changeSection('services')" data-translate="contentTitle">إنشاء المحتوى</button></li>
+                        <li class="footer-link"><button onclick="changeSection('services')" data-translate="adsTitle">إعلانات ممولة</button></li>
+                    </ul>
+                </div>
+
+                <!-- النشرة البريدية -->
+                <div>
+                    <h4 class="footer-heading" data-translate="stayConnected">ابق على تواصل</h4>
+                    <p class="text-md mb-6" style="color: #cbd5e1;" data-translate="newsletterText">
+                        اشترك في نشرتنا الإخبارية للحصول على آخر الأخبار والنصائح
+                    </p>
+
+                    <div class="mb-6">
+                        <div style="display: flex; gap: 8px;">
+                            <input type="email" id="newsletter-email" class="newsletter-input" placeholder="بريدك الإلكتروني" data-translate="emailPlaceholder">
+                            <button class="btn btn-default btn-sm" style="white-space: nowrap;" data-translate="subscribe">اشتراك</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h5 class="footer-heading" data-translate="followUs">تابعنا</h5>
+                        <div class="footer-social">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-separator"></div>
+
+            <!-- القسم السفلي -->
+            <div class="footer-bottom">
+                <p data-translate="copyright">© 2024 أثر للتسويق الرقمي. جميع الحقوق محفوظة.</p>
+                
+                <div class="footer-bottom-links">
+                    <button data-translate="privacyPolicy">سياسة الخصوصية</button>
+                    <button data-translate="termsOfService">شروط الاستخدام</button>
+                    <button data-translate="cookiePolicy">سياسة الكوكيز</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- إضافة مكون Tooltip -->
+    <script>
+        // Tooltip Component
+        function TooltipProvider({ delayDuration = 0, ...props }) {
+            return {
+                delayDuration,
+                ...props
+            };
+        }
+
+        function Tooltip({ ...props }) {
+            return TooltipProvider({ ...props });
+        }
+
+        function TooltipTrigger({ ...props }) {
+            return props;
+        }
+
+        function TooltipContent({ className, sideOffset = 0, children, ...props }) {
+            return {
+                className,
+                sideOffset,
+                children,
+                ...props
+            };
+        }
+
+        // Toaster Component
+        function Toaster({ ...props }) {
+            const theme = "system";
+            return {
+                theme,
+                ...props
+            };
+        }
+    </script>
+
+    <script>
+        // نظام الترجمة
+        const translations = {
+            ar: {
+                // Navigation
+                home: 'الرئيسية',
+                services: 'خدماتنا',
+                portfolio: 'معرض الأعمال',
+                contact: 'اتصل بنا',
+
+                // Hero Section
+                heroTitle: 'نحوِّل أفكارك إلى واقع رقمي ملموس',
+                heroSubtitle: 'نقدم استراتيجيات تسويق رقمي مبتكرة تساعد عملك على النمو والازدهار في العالم الرقمي. نحن نخلق تجارب رقمية استثنائية تحقق نتائج ملموسة.',
+                getStarted: 'ابدأ مشروعك',
+                learnMore: 'اعرف المزيد',
+                innovativeSolutions: 'حلول تسويقية مبتكرة',
+                salesGrowth: 'نمو المبيعات',
+
+                // Stats
+                statsTitle: 'أرقامنا تتحدث عنا',
+                statsProjects: 'مشروع مكتمل',
+                statsClients: 'عميل راضٍ',
+                statsExperience: 'سنوات خبرة',
+                statsGrowth: 'نمو في الأداء',
+
+                // About
+                aboutTitle: 'لماذا تختار أثر',
+                aboutSubtitle: 'نقدم حلولاً تسويقية شاملة مصممة خصيصًا لتناسب احتياجات عملك وأهدافك',
+                expertiseTitle: 'خبرة واسعة',
+                expertiseDesc: 'فريق من الخبراء المختصين في مجال التسويق الرقمي بمختلف تخصصاته.',
+                resultsTitle: 'نتائج ملموسة',
+                resultsDesc: 'نركز على تحقيق نتائج قابلة للقياس تساهم في نمو أعمالك بشكل مستدام.',
+                supportTitle: 'دعم متكامل',
+                supportDesc: 'نقدم دعماً مستمراً وخدمة عملاء متميزة لضمان نجاح مشاريعك.',
+
+                // Footer
+                footerAboutText: 'نقدم حلول تسويق رقمي مبتكرة تساعد عملك على النمو والازدهار في العالم الرقمي.',
+                quickLinks: 'روابط سريعة',
+                stayConnected: 'ابق على تواصل',
+                newsletterText: 'اشترك في نشرتنا الإخبارية للحصول على آخر الأخبار والنصائح',
+                followUs: 'تابعنا',
+                copyright: '© 2024 Dina Digital Marketing. جميع الحقوق محفوظة.',
+                privacyPolicy: 'سياسة الخصوصية',
+                termsOfService: 'شروط الاستخدام',
+                cookiePolicy: 'سياسة الكوكيز',
+                subscribe: 'اشتراك',
+                companyLocation: 'القاهره, الرياض',
+            },
+            en: {
+                // Navigation
+                home: 'Home',
+                services: 'Services',
+                portfolio: 'Portfolio',
+                contact: 'Contact Us',
+
+                // Hero Section
+                heroTitle: 'We Transform Your Ideas Into Digital Success',
+                heroSubtitle: 'We provide innovative digital marketing strategies that help your business grow and thrive in the digital world. We create exceptional digital experiences that deliver tangible results.',
+                getStarted: 'Get Started',
+                learnMore: 'Learn More',
+                innovativeSolutions: 'Innovative Marketing Solutions',
+                salesGrowth: 'Sales Growth',
+
+                // Stats
+                statsTitle: 'Our Numbers Speak',
+                statsProjects: 'Completed Projects',
+                statsClients: 'Satisfied Clients',
+                statsExperience: 'Years Experience',
+                statsGrowth: 'Average Growth',
+
+                // About
+                aboutTitle: 'Why Choose Auther?',
+                aboutSubtitle: 'We offer comprehensive marketing solutions specifically designed to suit your business needs and goals',
+                expertiseTitle: 'Specialized Expertise',
+                expertiseDesc: 'A team of experts specialized in various fields of digital marketing.',
+                resultsTitle: 'Tangible Results',
+                resultsDesc: 'We focus on achieving measurable results that contribute to the sustainable growth of your business.',
+                supportTitle: 'Comprehensive Support',
+                supportDesc: 'We provide continuous support and excellent customer service to ensure the success of your projects.',
+
+                // Footer
+                footerAboutText: 'We provide innovative digital marketing solutions that help your business grow and thrive in the digital world.',
+                quickLinks: 'Quick Links',
+                stayConnected: 'Stay Connected',
+                newsletterText: 'Subscribe to our newsletter for the latest news and tips',
+                followUs: 'Follow Us',
+                copyright: '© 2024 Dina Digital Marketing. All Rights Reserved.',
+                privacyPolicy: 'Privacy Policy',
+                termsOfService: 'Terms of Service',
+                cookiePolicy: 'Cookie Policy',
+                subscribe: 'Subscribe',
+                companyLocation: 'Cairo, Riyadh',
+            }
+        };
+
+        // حالة التطبيق
+        let currentLanguage = 'ar';
+        let isMobileMenuOpen = false;
+
+        // وظيفة الترجمة
+        function t(key) {
+            return translations[currentLanguage][key] || key;
+        }
+
+        // تطبيق الترجمة على جميع العناصر
+        function applyTranslations() {
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[currentLanguage][key]) {
+                    if (element.hasAttribute('placeholder')) {
+                        element.setAttribute('placeholder', translations[currentLanguage][key]);
+                    } else {
+                        element.textContent = translations[currentLanguage][key];
+                    }
+                }
+            });
+
+            // تحديث اتجاه الصفحة
+            const body = document.body;
+            if (currentLanguage === 'ar') {
+                body.classList.remove('ltr');
+                body.classList.add('rtl');
+                body.setAttribute('dir', 'rtl');
+            } else {
+                body.classList.remove('rtl');
+                body.classList.add('ltr');
+                body.setAttribute('dir', 'ltr');
+            }
+        }
+
+        // تبديل اللغة
+        function toggleLanguage() {
+            currentLanguage = (currentLanguage === 'ar') ? 'en' : 'ar';
+            applyTranslations();
+            updateUI();
+        }
+
+        // تبديل قائمة الجوال
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+            
+            isMobileMenuOpen = !isMobileMenuOpen;
+            
+            if (isMobileMenuOpen) {
+                mobileMenu.style.display = 'block';
+                mobileMenuIcon.classList.remove('fa-bars');
+                mobileMenuIcon.classList.add('fa-times');
+            } else {
+                mobileMenu.style.display = 'none';
+                mobileMenuIcon.classList.remove('fa-times');
+                mobileMenuIcon.classList.add('fa-bars');
+            }
+        }
+
+        // تحديث واجهة المستخدم
+        function updateUI() {
+            // تحديث نص زر اللغة
+            const languageText = document.getElementById('language-text');
+            if (languageText) {
+                languageText.textContent = currentLanguage === 'ar' ? 'English' : 'العربية';
+            }
+        }
+
+        // وظيفة الاشتراك في النشرة البريدية
+        function subscribeToNewsletter() {
+            const emailInput = document.getElementById('newsletter-email');
+            const email = emailInput.value.trim();
+            
+            if (email && isValidEmail(email)) {
+                // الانتقال إلى صفحة الاتصال
+                window.location.href = 'contact.html';
+            } else {
+                alert(currentLanguage === 'ar' ? 'يرجى إدخال بريد إلكتروني صحيح' : 'Please enter a valid email address');
+            }
+        }
+
+        // التحقق من صحة البريد الإلكتروني
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTranslations();
+            updateUI();
+        });
+    </script> 
+</body>
+<script src="script.js"></script>
+</html>
